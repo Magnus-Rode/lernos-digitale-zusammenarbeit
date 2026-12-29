@@ -1,0 +1,47 @@
+# Baut die Vorschau des Branches "entwurf" und legt sie im Branch "vorschau" ab.
+# GitHub Pages dieses Forks zeigt den Branch "vorschau" (Settings > Pages).
+name: Vorschau
+
+on:
+  push:
+    branches: [entwurf]
+    paths-ignore:
+      - "docs/**"
+  workflow_dispatch:
+
+concurrency: vorschau
+
+permissions:
+  contents: write
+
+jobs:
+  bauen:
+    if: github.ref == 'refs/heads/entwurf'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: entwurf
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: .github/mkdocs/requirements.txt
+      - run: pip install -r .github/mkdocs/requirements.txt
+      - name: Vorschau bauen
+        run: |
+          for sprache in de en; do
+            printf 'INHERIT: mkdocs.yml\nhooks:\n  - ../.github/mkdocs/vorschau.py\n' > "$sprache/mkdocs-vorschau.yml"
+            mkdocs build -f "$sprache/mkdocs-vorschau.yml" -d "$RUNNER_TEMP/vorschau/$sprache"
+          done
+      - name: Vorschau ablegen
+        working-directory: ${{ runner.temp }}/vorschau
+        run: |
+          touch .nojekyll
+          echo '<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=de/"><title>Vorschau</title><a href="de/">Vorschau</a>' > index.html
+          git init -q -b vorschau
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Vorschau von ${GITHUB_SHA::7}"
+          git push --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" vorschau
