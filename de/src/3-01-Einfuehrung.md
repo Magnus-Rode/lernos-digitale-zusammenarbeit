@@ -65,3 +65,5 @@ In unserem Leitfaden geht es um die (digitale) Zusammenarbeit mit
 anderen. Aus diesem Grund haben wir den Theorie-Teil, den jede:r auch
 alleine durcharbeiten kann, ans Ende gestellt, damit du zusammen mit
 deinem Circle direkt ins Tun kommst.
+
+Wir haben in diese Version des Leitfadens Abschnitte hinzugefügt, "wenn du mit KI arbeitest". 
