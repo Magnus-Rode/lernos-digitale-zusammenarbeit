@@ -5,6 +5,9 @@
 | `master` | veröffentlichte Fassung | entsteht automatisch in `docs/` |
 | `entwurf` | Arbeitsstand für die nächste Version | Vorschau im Branch `vorschau`, entsteht automatisch |
 
+**Vorschau einschalten (einmalig, im Fork):** Settings > Pages > Branch `vorschau`, Ordner `/ (root)`, Save. Danach zeigt
+https://magnus-rode.github.io/lernos-digitale-zusammenarbeit/ den Entwurf.
+
 **Texte ändern:** nur in `de/src` und `en/src`. Der Aufruf von mkdocs auf dem eigenen Rechner ist nicht mehr nötig.
 
 **Nie in `docs/` ändern.** Der Ordner wird bei jeder Veröffentlichung neu erzeugt, Änderungen dort gehen verloren.
